@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core-types",
+    "crates/vision",
+    "bins/edge-gateway",
+    "bins/spillover-worker",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Licenta 2026-2027"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json", "query"] }
+base64 = "0.22"
+bytes = "1"
+clap = { version = "4.5", features = ["derive"] }
+ed25519-dalek = "2.1"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = [
+    "std",
+    "download-binaries",
+    "tls-native",
+    "copy-dylibs",
+    "api-31",
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "1.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "net", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+licenta-core-types = { path = "crates/core-types" }
+licenta-vision = { path = "crates/vision" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
