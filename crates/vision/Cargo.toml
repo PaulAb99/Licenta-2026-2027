@@ -1,0 +1,18 @@
+[package]
+name = "licenta-vision"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Real YOLOv8n inference through ONNX Runtime. Pure-Rust logic (letterbox, decode, NMS,
+# rendering) always compiles without it so tests and CI never need native binaries.
+onnx = ["dep:ort"]
+
+[dependencies]
+anyhow.workspace = true
+image.workspace = true
+licenta-core-types.workspace = true
+ort = { workspace = true, optional = true }
+serde.workspace = true
