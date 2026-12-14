@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://licenta-2026-2027.local/schemas/sensor_telemetry.schema.json",
+  "title": "Esp32SensorTelemetry",
+  "description": "MQTT payload published by ESP32 sensor nodes (and tools/sim-esp32) to the Edge Mosquitto broker.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sensor_node_id",
+    "seq",
+    "timestamp_ms",
+    "kind",
+    "zone_triggered",
+    "imu_tamper"
+  ],
+  "properties": {
+    "sensor_node_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timestamp_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["heartbeat", "zone_trigger", "tamper"],
+      "description": "Published every 500 ms (heartbeat) or immediately on physical trigger/impact."
+    },
+    "zone_sensor_id": {
+      "type": ["string", "null"]
+    },
+    "zone_triggered": {
+      "type": "boolean"
+    },
+    "tof_distance_mm": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 8192
+    },
+    "imu_tamper": {
+      "type": "boolean"
+    },
+    "light_tamper": {
+      "type": "boolean",
+      "default": false
+    },
+    "imu_accel_delta_g": {
+      "type": ["number", "null"],
+      "minimum": 0.0
+    },
+    "light_lux": {
+      "type": ["number", "null"],
+      "minimum": 0.0
+    },
+    "clock_synced": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

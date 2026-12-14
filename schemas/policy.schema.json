@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://licenta-2026-2027.local/schemas/policy.schema.json",
+  "title": "EdgeDetectionPolicy",
+  "description": "Stage 1 compiled, Cloud-signed deterministic policy enforced at the Edge Gateway.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "node_id",
+    "seq",
+    "issued_at_ms",
+    "expires_at_ms",
+    "issued_by_tg_id",
+    "priority",
+    "target",
+    "action",
+    "signature_ed25519"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Strictly monotonic per-node policy sequence number for anti-replay."
+    },
+    "issued_at_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expires_at_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Unix epoch ms; Go enforces (expires_at_ms - issued_at_ms) <= 1800000 (30 min)."
+    },
+    "issued_by_tg_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Tie-breaker within same policy tier; Level 3 hardware/visual tamper always overrides."
+    },
+    "override_tamper": {
+      "type": "boolean",
+      "const": false,
+      "default": false,
+      "description": "Must never be true; Go guardrails and Edge PolicyEngine reject any tamper override."
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["camera_id", "zone_id", "target_classes"],
+      "properties": {
+        "camera_id": { "type": "string", "minLength": 1 },
+        "zone_id": { "type": "string", "minLength": 1 },
+        "target_classes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "required_sensor_id": {
+          "type": ["string", "null"]
+        },
+        "sensor_window_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 10000,
+          "default": 1000
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on_match"],
+      "properties": {
+        "on_match": {
+          "type": "string",
+          "enum": ["SUPPRESS_LOG", "ALERT_L1", "ALERT_L2", "VLM_VERIFY"]
+        },
+        "vlm_prompt": {
+          "type": ["string", "null"]
+        },
+        "on_vlm_true": {
+          "type": ["string", "null"],
+          "enum": ["SUPPRESS_LOG", "ALERT_L1", "ALERT_L2", null]
+        },
+        "on_vlm_false": {
+          "type": ["string", "null"],
+          "enum": ["SUPPRESS_LOG", "ALERT_L1", "ALERT_L2", null]
+        },
+        "on_vlm_timeout": {
+          "type": ["string", "null"],
+          "enum": ["ALERT_L1", "ALERT_L2", null]
+        }
+      },
+      "if": {
+        "properties": {
+          "on_match": { "const": "VLM_VERIFY" }
+        },
+        "required": ["on_match"]
+      },
+      "then": {
+        "required": ["vlm_prompt", "on_vlm_true", "on_vlm_false", "on_vlm_timeout"],
+        "properties": {
+          "vlm_prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "on_vlm_true": {
+            "type": "string",
+            "enum": ["SUPPRESS_LOG", "ALERT_L1", "ALERT_L2"]
+          },
+          "on_vlm_false": {
+            "type": "string",
+            "enum": ["SUPPRESS_LOG", "ALERT_L1", "ALERT_L2"]
+          },
+          "on_vlm_timeout": {
+            "type": "string",
+            "enum": ["ALERT_L1", "ALERT_L2"]
+          }
+        }
+      }
+    },
+    "signature_ed25519": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Base64-encoded Ed25519 signature over the canonical unsigned policy payload."
+    }
+  }
+}

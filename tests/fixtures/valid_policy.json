@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "pol_01JEY8K2M4",
+  "node_id": "rpi5-lab-01",
+  "seq": 1,
+  "issued_at_ms": 1797062400000,
+  "expires_at_ms": 1797062580000,
+  "issued_by_tg_id": 123456789,
+  "priority": 100,
+  "override_tamper": false,
+  "target": {
+    "camera_id": "cam_door_01",
+    "zone_id": "left_door",
+    "target_classes": ["person"],
+    "required_sensor_id": "tof_door_01",
+    "sensor_window_ms": 1000
+  },
+  "action": {
+    "on_match": "VLM_VERIFY",
+    "vlm_prompt": "Is the person in the cropped image carrying a cardboard box? Answer in JSON: {\"verified\": bool, \"reason\": string}.",
+    "on_vlm_true": "SUPPRESS_LOG",
+    "on_vlm_false": "ALERT_L2",
+    "on_vlm_timeout": "ALERT_L1"
+  },
+  "signature_ed25519": "UNSIGNED_FIXTURE"
+}

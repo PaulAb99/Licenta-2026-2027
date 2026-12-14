@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evt_01JEY8M9Q1",
+  "node_id": "rpi5-lab-01",
+  "seq": 10,
+  "timestamp_ms": 1797062451230,
+  "camera_id": "cam_door_01",
+  "zone_id": "left_door",
+  "alert_level": 2,
+  "trigger_reason": "POLICY_VLM_REJECTED",
+  "policy_id": "pol_01JEY8K2M4",
+  "detections": [
+    {
+      "class": "person",
+      "confidence": 0.87,
+      "bbox_norm": [0.41, 0.18, 0.62, 0.89]
+    }
+  ],
+  "sensor_snapshot": {
+    "sensor_id": "tof_door_01",
+    "sensor_triggered": true,
+    "tof_distance_mm": 640,
+    "imu_tamper": false,
+    "light_lux": 310.5,
+    "heartbeat_ok": true
+  },
+  "artifacts": {
+    "roi_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clip_sha256": null
+  },
+  "signature_ed25519": "UNSIGNED_FIXTURE"
+}

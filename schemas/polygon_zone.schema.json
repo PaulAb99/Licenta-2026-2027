@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://licenta-2026-2027.local/schemas/polygon_zone.schema.json",
+  "title": "PolygonZone",
+  "description": "Normalized [0, 1] spatial polygon zone bound to a camera and optional physical ESP32 sensor.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "zone_id",
+    "camera_id",
+    "vertices"
+  ],
+  "properties": {
+    "zone_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "camera_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paired_sensor_id": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "vertices": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["x", "y"],
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
+      }
+    }
+  }
+}

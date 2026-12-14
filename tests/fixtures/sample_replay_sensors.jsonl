@@ -1,0 +1,3 @@
+{"sensor_node_id":"esp32-door-01","seq":1,"timestamp_ms":1797062400000,"kind":"heartbeat","zone_sensor_id":"tof_door_01","zone_triggered":false,"tof_distance_mm":1850,"imu_tamper":false,"imu_accel_delta_g":0.02,"light_lux":315.0}
+{"sensor_node_id":"esp32-door-01","seq":2,"timestamp_ms":1797062400500,"kind":"zone_trigger","zone_sensor_id":"tof_door_01","zone_triggered":true,"tof_distance_mm":620,"imu_tamper":false,"imu_accel_delta_g":0.03,"light_lux":312.4}
+{"sensor_node_id":"esp32-door-01","seq":3,"timestamp_ms":1797062401000,"kind":"tamper","zone_sensor_id":"tof_door_01","zone_triggered":false,"tof_distance_mm":1840,"imu_tamper":true,"imu_accel_delta_g":1.85,"light_lux":12.0}

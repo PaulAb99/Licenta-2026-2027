@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package licenta.spillover.v1;
+
+option go_package = "github.com/licenta-2026-2027/cloud/internal/spilloverpb;spilloverpb";
+
+// SpilloverInference offloads excess camera frames from a saturated Raspberry Pi 5
+// Edge Gateway to a Cloud worker running the exact same Rust `crates/vision` pipeline.
+service SpilloverInference {
+  rpc DetectFrame(DetectFrameRequest) returns (DetectFrameResponse);
+  rpc GetWorkerStatus(WorkerStatusRequest) returns (WorkerStatusResponse);
+}
+
+message DetectFrameRequest {
+  string node_id = 1;
+  string camera_id = 2;
+  uint64 frame_seq = 3;
+  int64 captured_at_ms = 4;
+  // JPEG-encoded frame bytes (typically 640x480 or 640x640 resized on Edge).
+  bytes jpeg_payload = 5;
+  optional float confidence_threshold = 6;
+  optional float iou_threshold = 7;
+}
+
+message BoundingBoxDetection {
+  string class_name = 1;
+  float confidence = 2;
+  // Normalized coordinates [0.0, 1.0].
+  float x_min = 3;
+  float y_min = 4;
+  float x_max = 5;
+  float y_max = 6;
+}
+
+message DetectFrameResponse {
+  uint64 frame_seq = 1;
+  repeated BoundingBoxDetection detections = 2;
+  double inference_time_ms = 3;
+}
+
+message WorkerStatusRequest {}
+
+message WorkerStatusResponse {
+  bool ready = 1;
+  string model_name = 2;
+  uint32 inflight_requests = 3;
+}

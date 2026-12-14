@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "pol_BAD_TAMPER_OVERRIDE",
+  "node_id": "rpi5-lab-01",
+  "seq": 2,
+  "issued_at_ms": 1797062400000,
+  "expires_at_ms": 1797062580000,
+  "issued_by_tg_id": 123456789,
+  "priority": 999,
+  "override_tamper": true,
+  "target": {
+    "camera_id": "cam_door_01",
+    "zone_id": "left_door",
+    "target_classes": ["person"],
+    "required_sensor_id": null,
+    "sensor_window_ms": 1000
+  },
+  "action": {
+    "on_match": "SUPPRESS_LOG",
+    "vlm_prompt": null,
+    "on_vlm_true": null,
+    "on_vlm_false": null,
+    "on_vlm_timeout": null
+  },
+  "signature_ed25519": "UNSIGNED_FIXTURE"
+}
