@@ -1,0 +1,65 @@
+# ==============================================================================
+# Licenta-2026-2027 Monorepo .gitignore
+# ==============================================================================
+
+# --- Rust ---
+/target/
+**/*.rs.bk
+
+# --- Go ---
+/cloud/bin/
+*.exe
+*.test
+*.out
+
+# --- Web / Node ---
+/web/node_modules/
+/web/dist/
+npm-debug.log*
+
+# --- ESP32 / PlatformIO / ESP-IDF ---
+/firmware/**/.pio/
+/firmware/**/build/
+/firmware/**/sdkconfig
+/firmware/**/include/config.h
+
+# --- Python (eval & bench scripts) ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# --- ML Weights & Models ---
+*.onnx
+*.pt
+*.pth
+*.tflite
+/models/
+
+# --- Video Captures, Replay Media & Heavy Raw Results ---
+*.mp4
+*.mjpeg
+*.avi
+*.mkv
+/recordings/
+/results/**/raw/
+
+# --- Secrets, Keys, Certificates & Tunnel Configs ---
+.env
+.env.*
+!.env.example
+/secrets/
+/deploy/mosquitto/certs/
+*.pem
+*.key
+*.crt
+*.csr
+*.srl
+*.wg.conf
+ed25519_*
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
